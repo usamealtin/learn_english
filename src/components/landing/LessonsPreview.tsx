@@ -8,9 +8,12 @@ export function LessonsPreview() {
         { bg: 'bg-indigo-50', border: 'border-indigo-200', accent: 'text-indigo-600', badge: 'bg-indigo-100 text-indigo-700', icon: 'bg-indigo-500' },
         { bg: 'bg-emerald-50', border: 'border-emerald-200', accent: 'text-emerald-600', badge: 'bg-emerald-100 text-emerald-700', icon: 'bg-emerald-500' },
         { bg: 'bg-amber-50', border: 'border-amber-200', accent: 'text-amber-600', badge: 'bg-amber-100 text-amber-700', icon: 'bg-amber-500' },
+        { bg: 'bg-rose-50', border: 'border-rose-200', accent: 'text-rose-600', badge: 'bg-rose-100 text-rose-700', icon: 'bg-rose-500' },
+        { bg: 'bg-cyan-50', border: 'border-cyan-200', accent: 'text-cyan-600', badge: 'bg-cyan-100 text-cyan-700', icon: 'bg-cyan-500' },
+        { bg: 'bg-violet-50', border: 'border-violet-200', accent: 'text-violet-600', badge: 'bg-violet-100 text-violet-700', icon: 'bg-violet-500' },
     ];
 
-    const unitIcons = ['🔤', '☀️', '✈️'];
+    const unitIcons = ['🔤', '☀️', '✈️', '💼', '💬', '📝'];
 
     return (
         <section id="lessons" className="py-20 bg-gray-50">
@@ -24,14 +27,14 @@ export function LessonsPreview() {
                         Your Learning Journey
                     </p>
                     <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-                        Structured units designed to build your skills progressively — from basic greetings to real-world travel conversations.
+                        6 structured units with 33 lessons — from basic greetings to business English and advanced grammar.
                     </p>
                 </div>
 
                 {/* Units grid */}
-                <div className="grid gap-8 md:grid-cols-3">
+                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {units.map((unit, i) => {
-                        const color = unitColors[i];
+                        const color = unitColors[i % unitColors.length];
                         return (
                             <div
                                 key={unit.id}
